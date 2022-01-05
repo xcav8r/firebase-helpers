@@ -1,4 +1,5 @@
-import { DatabaseReference, getPath, ref, update } from './firebase-service';
+import { FirebaseService } from './firebase-service';
+import { DatabaseReference } from './firebase-types';
 
 export const updateItemInFirebaseArray = async <T extends { key: string }>(
   parentRef: DatabaseReference,
@@ -18,8 +19,8 @@ export const updateItemInFirebaseArray = async <T extends { key: string }>(
     }
   }
   if (!!item.key) {
-    const path = getPath(parentRef, item.key);
-    const dbRef = ref(path, firebaseConfig);
-    await update(dbRef, item, firebaseConfig);
+    const path = FirebaseService.instance.getPath(parentRef, item.key);
+    const dbRef = FirebaseService.instance.ref(path, firebaseConfig);
+    await FirebaseService.instance.update(dbRef, item, firebaseConfig);
   }
 };
